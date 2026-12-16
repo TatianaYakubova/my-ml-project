@@ -1,4 +1,4 @@
-"""End-to-end ML pipeline: preprocessing + model."""
+"""End-to-end ML pipeline: model wrapper and serialization."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,17 +6,10 @@ from pathlib import Path
 import joblib
 from sklearn.pipeline import Pipeline
 
-from ml_project.features.preprocess import build_preprocessor
-
 
 def build_pipeline(model) -> Pipeline:
-    """Собирает препроцессор и модель в единый sklearn Pipeline."""
-    return Pipeline(
-        steps=[
-            ("preprocess", build_preprocessor()),
-            ("model", model),
-        ]
-    )
+    """Оборачивает модель в sklearn Pipeline."""
+    return Pipeline(steps=[("model", model)])
 
 
 def save_pipeline(pipeline: Pipeline, path: str | Path) -> None:

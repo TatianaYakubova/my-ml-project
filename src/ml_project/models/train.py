@@ -43,4 +43,4 @@ def train(config: Config) -> None:
 
 
 if __name__ == "__main__":
-    train(Config())
+    train(Config.from_yaml())
