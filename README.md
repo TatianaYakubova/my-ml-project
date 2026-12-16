@@ -53,9 +53,6 @@ Production-ready ML-пайплайн для предсказания медиа�
 ---
 
 ## Архитектура решения
-
-Пайплайн построен по модульному принципу и включает следующие слои:
-
 ```text
 Входные данные (DataFrame)
        │
@@ -73,6 +70,9 @@ Production-ready ML-пайплайн для предсказания медиа�
        │
        ▼
 [ product.py ] ──► Production-инференс: загрузка joblib-модели и предсказание MedHouseVal
+```
+Пайплайн построен по модульному принципу и включает следующие слои:
+
 
 ## Технологический стек
  
@@ -108,7 +108,7 @@ new_data = pd.DataFrame([{
 
 prediction = predict(new_data)
 print(prediction)
-
+```
 ## Проверка кодстайла и тестов
 bash
 poetry run pytest -v
@@ -176,7 +176,7 @@ my-ml-project/
 ├── poetry.lock
 ├── pyproject.toml
 └── README.md
-
+```
 ## 11. Документация модели
 
 - `model_card.md` — Model Card (назначение, данные, метрики, ограничения)
