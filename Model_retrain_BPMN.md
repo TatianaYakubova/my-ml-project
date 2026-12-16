@@ -57,8 +57,8 @@ flowchart TD
     Check -- Да --> Deploy[Деплой новой версии]
     Check -- Нет --> Reject[Отклонение версии,<br/>алерт команде]
     Deploy --> End([Production обновлён])
-    Reject --> End
-```
+    Reject --> End  
+    ```
 
 3. **Получение новых данных.**  
    Что происходит: `src/ml_project/data/loader.py` загружает обновлённый датасет California Housing (или новую порцию данных), проверяет схему колонок и наличие целевой переменной `MedHouseVal`.  
